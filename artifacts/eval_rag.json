@@ -1,0 +1,611 @@
+{
+ "summary": {
+  "questions": 34,
+  "retrieval_hit_at_4": 1.0,
+  "answer_correct": 1.0,
+  "correct_when_retrieved": 1.0,
+  "seconds_p50": 1.125,
+  "tokens_per_question": 379,
+  "wall_seconds": 48
+ },
+ "rows": [
+  {
+   "question": "What is the hotel limit per night in a Tier 1 city?",
+   "doc": "expenses",
+   "expect": "185",
+   "answer": "The hotel limit per night in a Tier 1 city is 185 euros, as stated in [expenses] Travel and expense policy Section 1.",
+   "sources": [
+    "expenses",
+    "training"
+   ],
+   "hit": true,
+   "correct": true,
+   "seconds": 1.8,
+   "usage": {
+    "prompt": 361,
+    "completion": 33
+   }
+  },
+  {
+   "question": "Within how many days must an expense report be filed?",
+   "doc": "expenses",
+   "expect": "21",
+   "answer": "An expense report must be filed within 21 days of the trip ending [expenses].",
+   "sources": [
+    "expenses",
+    "hardware",
+    "security",
+    "incidents"
+   ],
+   "hit": true,
+   "correct": true,
+   "seconds": 1.07,
+   "usage": {
+    "prompt": 352,
+    "completion": 19
+   }
+  },
+  {
+   "question": "From what flight length is business class allowed?",
+   "doc": "expenses",
+   "expect": "7 hours",
+   "answer": "Business class is allowed on flights longer than 7 hours, according to the [expenses] Travel and expense policy Section 3.",
+   "sources": [
+    "expenses",
+    "training",
+    "leave"
+   ],
+   "hit": true,
+   "correct": true,
+   "seconds": 1.25,
+   "usage": {
+    "prompt": 367,
+    "completion": 27
+   }
+  },
+  {
+   "question": "What is the daily meal allowance?",
+   "doc": "expenses",
+   "expect": "62",
+   "answer": "The daily meal allowance is 62 euros, as stated in the [expenses] Travel and expense policy Section 4.",
+   "sources": [
+    "expenses",
+    "remote",
+    "ai-use"
+   ],
+   "hit": true,
+   "correct": true,
+   "seconds": 1.22,
+   "usage": {
+    "prompt": 357,
+    "completion": 26
+   }
+  },
+  {
+   "question": "After how many minutes do laptops lock automatically?",
+   "doc": "security",
+   "expect": "4 minutes",
+   "answer": "Laptops lock automatically after 4 minutes without input, according to the [security] document.",
+   "sources": [
+    "security",
+    "hardware"
+   ],
+   "hit": true,
+   "correct": true,
+   "seconds": 1.05,
+   "usage": {
+    "prompt": 350,
+    "completion": 20
+   }
+  },
+  {
+   "question": "How long is production access granted for?",
+   "doc": "security",
+   "expect": "8 hours",
+   "answer": "Production access is granted for 8 hours at a time. [security]",
+   "sources": [
+    "security",
+    "deploys",
+    "leave",
+    "procurement"
+   ],
+   "hit": true,
+   "correct": true,
+   "seconds": 0.93,
+   "usage": {
+    "prompt": 361,
+    "completion": 16
+   }
+  },
+  {
+   "question": "Where are security incidents reported?",
+   "doc": "security",
+   "expect": "#sec-oncall",
+   "answer": "Security incidents are reported to the channel #sec-oncall within 15 minutes [security].",
+   "sources": [
+    "security",
+    "incidents",
+    "hardware"
+   ],
+   "hit": true,
+   "correct": true,
+   "seconds": 1.12,
+   "usage": {
+    "prompt": 353,
+    "completion": 20
+   }
+  },
+  {
+   "question": "How often do service account passwords rotate?",
+   "doc": "security",
+   "expect": "45 days",
+   "answer": "Service account passwords rotate every 45 days according to the [security] Information security standard Section 4 excerpt.",
+   "sources": [
+    "security",
+    "retention",
+    "ai-use"
+   ],
+   "hit": true,
+   "correct": true,
+   "seconds": 1.33,
+   "usage": {
+    "prompt": 342,
+    "completion": 24
+   }
+  },
+  {
+   "question": "How long are audit logs kept?",
+   "doc": "retention",
+   "expect": "400 days",
+   "answer": "Audit logs are kept for 400 days according to the [retention] Data retention schedule Section 1 excerpt.",
+   "sources": [
+    "retention",
+    "ai-use"
+   ],
+   "hit": true,
+   "correct": true,
+   "seconds": 1.17,
+   "usage": {
+    "prompt": 352,
+    "completion": 26
+   }
+  },
+  {
+   "question": "When are support tickets deleted?",
+   "doc": "retention",
+   "expect": "26 months",
+   "answer": "Customer support tickets are deleted 26 months after closing, according to the [retention] document.",
+   "sources": [
+    "retention",
+    "incidents",
+    "leave",
+    "hardware"
+   ],
+   "hit": true,
+   "correct": true,
+   "seconds": 1.12,
+   "usage": {
+    "prompt": 350,
+    "completion": 22
+   }
+  },
+  {
+   "question": "How long are database backups kept?",
+   "doc": "retention",
+   "expect": "35 days",
+   "answer": "Database backups are kept for 35 days according to [retention] Data retention schedule Section 3.",
+   "sources": [
+    "retention",
+    "leave"
+   ],
+   "hit": true,
+   "correct": true,
+   "seconds": 1.11,
+   "usage": {
+    "prompt": 357,
+    "completion": 23
+   }
+  },
+  {
+   "question": "How fast must a page be acknowledged?",
+   "doc": "oncall",
+   "expect": "5 minutes",
+   "answer": "A page must be acknowledged within 5 minutes. [oncall]",
+   "sources": [
+    "oncall",
+    "incidents",
+    "deploys"
+   ],
+   "hit": true,
+   "correct": true,
+   "seconds": 0.94,
+   "usage": {
+    "prompt": 350,
+    "completion": 15
+   }
+  },
+  {
+   "question": "How much is the on-call allowance per week?",
+   "doc": "oncall",
+   "expect": "210",
+   "answer": "The on-call allowance is 210 euros per week, as stated in the [oncall] document.",
+   "sources": [
+    "oncall",
+    "expenses",
+    "remote"
+   ],
+   "hit": true,
+   "correct": true,
+   "seconds": 1.35,
+   "usage": {
+    "prompt": 349,
+    "completion": 24
+   }
+  },
+  {
+   "question": "When does an on-call rotation start?",
+   "doc": "oncall",
+   "expect": "Wednesday",
+   "answer": "An on-call rotation starts at 10:00 Berlin time on Wednesday. [oncall]",
+   "sources": [
+    "oncall"
+   ],
+   "hit": true,
+   "correct": true,
+   "seconds": 1.27,
+   "usage": {
+    "prompt": 367,
+    "completion": 22
+   }
+  },
+  {
+   "question": "How many days of paid leave per year?",
+   "doc": "leave",
+   "expect": "28",
+   "answer": "According to the handbook, employees get 28 days of paid leave per year plus public holidays [leave].",
+   "sources": [
+    "leave",
+    "remote"
+   ],
+   "hit": true,
+   "correct": true,
+   "seconds": 1.38,
+   "usage": {
+    "prompt": 355,
+    "completion": 23
+   }
+  },
+  {
+   "question": "By when must carried-over leave days be used?",
+   "doc": "leave",
+   "expect": "March 31",
+   "answer": "Carried-over leave days must be used by March 31 [leave].",
+   "sources": [
+    "leave"
+   ],
+   "hit": true,
+   "correct": true,
+   "seconds": 1.11,
+   "usage": {
+    "prompt": 359,
+    "completion": 17
+   }
+  },
+  {
+   "question": "How long is paid parental leave?",
+   "doc": "leave",
+   "expect": "16 weeks",
+   "answer": "According to the [leave] Leave policy Section 3, parental leave is 16 weeks at full pay for every parent.",
+   "sources": [
+    "leave",
+    "remote"
+   ],
+   "hit": true,
+   "correct": true,
+   "seconds": 1.36,
+   "usage": {
+    "prompt": 353,
+    "completion": 27
+   }
+  },
+  {
+   "question": "How often are laptops replaced?",
+   "doc": "hardware",
+   "expect": "36 months",
+   "answer": "Laptops are replaced every 36 months, or earlier if repair costs more than 400 euros [hardware].",
+   "sources": [
+    "hardware",
+    "security"
+   ],
+   "hit": true,
+   "correct": true,
+   "seconds": 1.32,
+   "usage": {
+    "prompt": 355,
+    "completion": 26
+   }
+  },
+  {
+   "question": "What is the monitor budget?",
+   "doc": "hardware",
+   "expect": "450",
+   "answer": "The monitor budget allows each employee to expense one monitor up to 450 euros [hardware].",
+   "sources": [
+    "hardware",
+    "training"
+   ],
+   "hit": true,
+   "correct": true,
+   "seconds": 1.25,
+   "usage": {
+    "prompt": 349,
+    "completion": 21
+   }
+  },
+  {
+   "question": "How soon must a lost device be reported?",
+   "doc": "hardware",
+   "expect": "24 hours",
+   "answer": "According to the [hardware] excerpt, lost devices must be reported to IT within 24 hours.",
+   "sources": [
+    "hardware",
+    "security",
+    "expenses"
+   ],
+   "hit": true,
+   "correct": true,
+   "seconds": 1.22,
+   "usage": {
+    "prompt": 346,
+    "completion": 22
+   }
+  },
+  {
+   "question": "Which AI service may be used for company data?",
+   "doc": "ai-use",
+   "expect": "internal AI gateway",
+   "answer": "The internal AI gateway may be used for company data.",
+   "sources": [
+    "ai-use"
+   ],
+   "hit": true,
+   "correct": true,
+   "seconds": 0.98,
+   "usage": {
+    "prompt": 378,
+    "completion": 12
+   }
+  },
+  {
+   "question": "How often are team token quotas reviewed?",
+   "doc": "ai-use",
+   "expect": "quarter",
+   "answer": "Team token quotas are reviewed every quarter, as stated in the [ai-use] document.",
+   "sources": [
+    "ai-use",
+    "training",
+    "leave",
+    "deploys"
+   ],
+   "hit": true,
+   "correct": true,
+   "seconds": 1.13,
+   "usage": {
+    "prompt": 366,
+    "completion": 19
+   }
+  },
+  {
+   "question": "How long are prompts and answers logged?",
+   "doc": "ai-use",
+   "expect": "90 days",
+   "answer": "Prompts and answers are logged for 90 days, as stated in the [ai-use] document.",
+   "sources": [
+    "ai-use",
+    "retention",
+    "oncall"
+   ],
+   "hit": true,
+   "correct": true,
+   "seconds": 1.12,
+   "usage": {
+    "prompt": 358,
+    "completion": 23
+   }
+  },
+  {
+   "question": "When is the deploy freeze?",
+   "doc": "deploys",
+   "expect": "December 20",
+   "answer": "The production deploy freeze is from December 20 to January 3.",
+   "sources": [
+    "deploys",
+    "retention"
+   ],
+   "hit": true,
+   "correct": true,
+   "seconds": 1.0,
+   "usage": {
+    "prompt": 352,
+    "completion": 16
+   }
+  },
+  {
+   "question": "How many approving reviews does a change need?",
+   "doc": "deploys",
+   "expect": "one",
+   "answer": "According to the [deploys] Release process Section 2, every change needs one approving review.",
+   "sources": [
+    "deploys",
+    "oncall"
+   ],
+   "hit": true,
+   "correct": true,
+   "seconds": 1.01,
+   "usage": {
+    "prompt": 358,
+    "completion": 21
+   }
+  },
+  {
+   "question": "How long is the staging soak?",
+   "doc": "deploys",
+   "expect": "2 hours",
+   "answer": "The staging soak is 2 hours, as stated in the [deploys] document.",
+   "sources": [
+    "deploys",
+    "procurement",
+    "leave",
+    "oncall"
+   ],
+   "hit": true,
+   "correct": true,
+   "seconds": 1.56,
+   "usage": {
+    "prompt": 360,
+    "completion": 19
+   }
+  },
+  {
+   "question": "How many days a year can you work from another EU country?",
+   "doc": "remote",
+   "expect": "60",
+   "answer": "According to the [remote] Remote work Section 1, employees may work from another EU country for up to 60 days a year.",
+   "sources": [
+    "remote",
+    "leave",
+    "oncall"
+   ],
+   "hit": true,
+   "correct": true,
+   "seconds": 1.57,
+   "usage": {
+    "prompt": 364,
+    "completion": 30
+   }
+  },
+  {
+   "question": "What is the monthly home office stipend?",
+   "doc": "remote",
+   "expect": "35",
+   "answer": "The monthly home office stipend is 35 euros, as stated in the [remote] Remote work Section 2 excerpt.",
+   "sources": [
+    "remote",
+    "expenses",
+    "ai-use"
+   ],
+   "hit": true,
+   "correct": true,
+   "seconds": 1.91,
+   "usage": {
+    "prompt": 359,
+    "completion": 27
+   }
+  },
+  {
+   "question": "What is the yearly learning budget?",
+   "doc": "training",
+   "expect": "1,500",
+   "answer": "The yearly learning budget is 1,500 euros per employee, as stated in [training].",
+   "sources": [
+    "training",
+    "procurement"
+   ],
+   "hit": true,
+   "correct": true,
+   "seconds": 1.11,
+   "usage": {
+    "prompt": 354,
+    "completion": 22
+   }
+  },
+  {
+   "question": "Does conference travel count against the learning budget?",
+   "doc": "training",
+   "expect": "not travel",
+   "answer": "No, conference trips count against the learning budget only for the ticket, not travel [training].",
+   "sources": [
+    "training",
+    "expenses"
+   ],
+   "hit": true,
+   "correct": true,
+   "seconds": 1.03,
+   "usage": {
+    "prompt": 366,
+    "completion": 20
+   }
+  },
+  {
+   "question": "Above what yearly cost does software need a security review?",
+   "doc": "procurement",
+   "expect": "5,000",
+   "answer": "Software above 5,000 euros a year needs a security review before purchase [procurement].",
+   "sources": [
+    "procurement",
+    "deploys"
+   ],
+   "hit": true,
+   "correct": true,
+   "seconds": 1.02,
+   "usage": {
+    "prompt": 361,
+    "completion": 22
+   }
+  },
+  {
+   "question": "Trials longer than how many days must be registered?",
+   "doc": "procurement",
+   "expect": "30 days",
+   "answer": "According to the [procurement] handbook excerpt, free trials longer than 30 days must be registered with procurement.",
+   "sources": [
+    "procurement",
+    "leave",
+    "expenses"
+   ],
+   "hit": true,
+   "correct": true,
+   "seconds": 1.15,
+   "usage": {
+    "prompt": 356,
+    "completion": 25
+   }
+  },
+  {
+   "question": "How often is the status page updated in a severity 1 incident?",
+   "doc": "incidents",
+   "expect": "30 minutes",
+   "answer": "The status page for a severity 1 incident gets an update every 30 minutes [incidents].",
+   "sources": [
+    "incidents",
+    "security",
+    "oncall"
+   ],
+   "hit": true,
+   "correct": true,
+   "seconds": 1.0,
+   "usage": {
+    "prompt": 368,
+    "completion": 22
+   }
+  },
+  {
+   "question": "When are postmortems due?",
+   "doc": "incidents",
+   "expect": "5 working days",
+   "answer": "Postmortems are due within 5 working days. [incidents]",
+   "sources": [
+    "incidents",
+    "retention",
+    "oncall"
+   ],
+   "hit": true,
+   "correct": true,
+   "seconds": 0.87,
+   "usage": {
+    "prompt": 351,
+    "completion": 16
+   }
+  }
+ ]
+}

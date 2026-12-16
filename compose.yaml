@@ -1,0 +1,68 @@
+name: azure-ai-platform
+
+x-py: &py
+  build: .
+  image: azure-ai-platform
+  environment: &env
+    DATABASE_URL: postgresql://platform:platform@db:5432/platform
+    REDIS_URL: redis://redis:6379/0
+    OIDC_ISSUER: http://entra:8080/entra
+    BACKENDS: '[{"name": "primary", "url": "http://ollama:11434/v1", "key": "local"}]'
+  depends_on:
+    db: { condition: service_healthy }
+    redis: { condition: service_healthy }
+  restart: unless-stopped
+
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    environment: { POSTGRES_USER: platform, POSTGRES_PASSWORD: platform, POSTGRES_DB: platform }
+    ports: ["54500:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck: { test: ["CMD", "pg_isready", "-U", "platform"], interval: 2s, retries: 30 }
+
+  redis:
+    image: redis:8.2-alpine
+    ports: ["63820:6379"]
+    healthcheck: { test: ["CMD", "redis-cli", "ping"], interval: 2s, retries: 30 }
+
+  # Local stand-in for Entra ID: issues signed tokens with the team claim per client (OIDC, JWKS).
+  entra:
+    image: ghcr.io/navikt/mock-oauth2-server:2.3.0
+    ports: ["8042:8080"]
+    environment:
+      JSON_CONFIG: >-
+        {"interactiveLogin": false, "tokenCallbacks": [{"issuerId": "entra", "tokenExpiry": 3600, "requestMappings": [
+        {"requestParam": "client_id", "match": "handbook-app", "claims": {"sub": "handbook-app", "aud": ["api://ai-gateway"], "team": "handbook"}},
+        {"requestParam": "client_id", "match": "ds-notebooks", "claims": {"sub": "ds-notebooks", "aud": ["api://ai-gateway"], "team": "data-science"}},
+        {"requestParam": "client_id", "match": "rogue", "claims": {"sub": "rogue", "aud": ["api://something-else"], "team": "handbook"}}]}]}
+
+  ollama:
+    image: ollama/ollama:latest
+    ports: ["11439:11434"]
+    volumes: ["ollama:/root/.ollama"]
+    environment: { OLLAMA_NUM_PARALLEL: "4" }
+    deploy:
+      resources:
+        reservations:
+          devices: [{ driver: nvidia, count: all, capabilities: [gpu] }]
+
+  gateway:
+    <<: *py
+    command: ["uvicorn", "platform_ai.gateway:app", "--host", "0.0.0.0", "--port", "8040", "--workers", "2"]
+    ports: ["8040:8040"]
+
+  rag:
+    <<: *py
+    command: ["uvicorn", "platform_ai.rag:app", "--host", "0.0.0.0", "--port", "8041"]
+    environment:
+      <<: *env
+      GATEWAY_URL: http://gateway:8040
+    ports: ["8041:8041"]
+
+volumes:
+  pgdata:
+  # The qwen3.5 and qwen3-embedding models already pulled on this machine (no second download).
+  ollama:
+    name: ${OLLAMA_VOLUME:-support-rag_ollama}
+    external: true

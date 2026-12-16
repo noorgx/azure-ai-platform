@@ -1,0 +1,39 @@
+{
+ "throughput": {
+  "workers": 32,
+  "direct_rps": 934,
+  "gateway_rps": 577,
+  "direct_ms": {
+   "p50": 20.8,
+   "p95": 106.0
+  },
+  "gateway_ms": {
+   "p50": 29.8,
+   "p95": 181.5,
+   "p99": 332.1
+  },
+  "added_ms_p50": 9.0,
+  "gateway_codes": {
+   "200": 8650
+  },
+  "mean_gateway_ms": 55.1
+ },
+ "budget": {
+  "limit_tokens_per_minute": 50000,
+  "admitted_per_minute": [
+   49840,
+   49840,
+   49840
+  ],
+  "max_over_limit_share": -0.0032,
+  "codes": {
+   "200": 356,
+   "429": 5646
+  }
+ },
+ "failover": {
+  "primary_429_rate": 0.3,
+  "client_success_rate": 1.0,
+  "backend_failures_moved_to_next": 1265
+ }
+}
