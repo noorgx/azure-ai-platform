@@ -1,0 +1,172 @@
+[
+ {
+  "question": "What is the hotel limit per night in a Tier 1 city?",
+  "doc": "expenses",
+  "expect": "185"
+ },
+ {
+  "question": "Within how many days must an expense report be filed?",
+  "doc": "expenses",
+  "expect": "21"
+ },
+ {
+  "question": "From what flight length is business class allowed?",
+  "doc": "expenses",
+  "expect": "7 hours"
+ },
+ {
+  "question": "What is the daily meal allowance?",
+  "doc": "expenses",
+  "expect": "62"
+ },
+ {
+  "question": "After how many minutes do laptops lock automatically?",
+  "doc": "security",
+  "expect": "4 minutes"
+ },
+ {
+  "question": "How long is production access granted for?",
+  "doc": "security",
+  "expect": "8 hours"
+ },
+ {
+  "question": "Where are security incidents reported?",
+  "doc": "security",
+  "expect": "#sec-oncall"
+ },
+ {
+  "question": "How often do service account passwords rotate?",
+  "doc": "security",
+  "expect": "45 days"
+ },
+ {
+  "question": "How long are audit logs kept?",
+  "doc": "retention",
+  "expect": "400 days"
+ },
+ {
+  "question": "When are support tickets deleted?",
+  "doc": "retention",
+  "expect": "26 months"
+ },
+ {
+  "question": "How long are database backups kept?",
+  "doc": "retention",
+  "expect": "35 days"
+ },
+ {
+  "question": "How fast must a page be acknowledged?",
+  "doc": "oncall",
+  "expect": "5 minutes"
+ },
+ {
+  "question": "How much is the on-call allowance per week?",
+  "doc": "oncall",
+  "expect": "210"
+ },
+ {
+  "question": "When does an on-call rotation start?",
+  "doc": "oncall",
+  "expect": "Wednesday"
+ },
+ {
+  "question": "How many days of paid leave per year?",
+  "doc": "leave",
+  "expect": "28"
+ },
+ {
+  "question": "By when must carried-over leave days be used?",
+  "doc": "leave",
+  "expect": "March 31"
+ },
+ {
+  "question": "How long is paid parental leave?",
+  "doc": "leave",
+  "expect": "16 weeks"
+ },
+ {
+  "question": "How often are laptops replaced?",
+  "doc": "hardware",
+  "expect": "36 months"
+ },
+ {
+  "question": "What is the monitor budget?",
+  "doc": "hardware",
+  "expect": "450"
+ },
+ {
+  "question": "How soon must a lost device be reported?",
+  "doc": "hardware",
+  "expect": "24 hours"
+ },
+ {
+  "question": "Which AI service may be used for company data?",
+  "doc": "ai-use",
+  "expect": "internal AI gateway"
+ },
+ {
+  "question": "How often are team token quotas reviewed?",
+  "doc": "ai-use",
+  "expect": "quarter"
+ },
+ {
+  "question": "How long are prompts and answers logged?",
+  "doc": "ai-use",
+  "expect": "90 days"
+ },
+ {
+  "question": "When is the deploy freeze?",
+  "doc": "deploys",
+  "expect": "December 20"
+ },
+ {
+  "question": "How many approving reviews does a change need?",
+  "doc": "deploys",
+  "expect": "one"
+ },
+ {
+  "question": "How long is the staging soak?",
+  "doc": "deploys",
+  "expect": "2 hours"
+ },
+ {
+  "question": "How many days a year can you work from another EU country?",
+  "doc": "remote",
+  "expect": "60"
+ },
+ {
+  "question": "What is the monthly home office stipend?",
+  "doc": "remote",
+  "expect": "35"
+ },
+ {
+  "question": "What is the yearly learning budget?",
+  "doc": "training",
+  "expect": "1,500"
+ },
+ {
+  "question": "Does conference travel count against the learning budget?",
+  "doc": "training",
+  "expect": "not travel"
+ },
+ {
+  "question": "Above what yearly cost does software need a security review?",
+  "doc": "procurement",
+  "expect": "5,000"
+ },
+ {
+  "question": "Trials longer than how many days must be registered?",
+  "doc": "procurement",
+  "expect": "30 days"
+ },
+ {
+  "question": "How often is the status page updated in a severity 1 incident?",
+  "doc": "incidents",
+  "expect": "30 minutes"
+ },
+ {
+  "question": "When are postmortems due?",
+  "doc": "incidents",
+  "expect": "5 working days"
+ }
+]
