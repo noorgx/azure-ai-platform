@@ -1,0 +1,86 @@
+# Azure DevOps pipeline. The Azure resources are private, so the build and deploy stages run on a
+# self-hosted agent pool inside the platform VNet ("vnet-agents"). The service connection uses
+# workload identity federation (no secrets). "prod" is an environment with a required approval.
+trigger:
+  branches: { include: [main] }
+pr:
+  branches: { include: [main] }
+
+variables:
+  serviceConnection: sc-ai-platform-wif
+  tfDir: deploy/terraform
+  imageRepo: azure-ai-platform
+
+stages:
+  - stage: test
+    displayName: Lint and tests
+    pool: { vmImage: ubuntu-latest }
+    jobs:
+      - job: python
+        services:
+          redis: redis
+          db: db
+        steps:
+          - script: curl -LsSf https://astral.sh/uv/install.sh | sh
+          - script: |
+              export PATH="$HOME/.local/bin:$PATH"
+              uv sync --frozen
+              uv run ruff check . && uv run ruff format --check .
+              uv run pytest -q
+            displayName: ruff and pytest
+      - job: iac
+        steps:
+          - script: |
+              terraform -chdir=$(tfDir) init -backend=false -input=false
+              terraform -chdir=$(tfDir) fmt -check -recursive
+              terraform -chdir=$(tfDir) validate
+            displayName: terraform validate
+          - script: |
+              pip install checkov
+              checkov -d $(tfDir) --framework terraform --compact --quiet --soft-fail-on LOW
+            displayName: checkov
+
+  - stage: build
+    displayName: Image to ACR
+    dependsOn: test
+    condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))
+    pool: vnet-agents
+    jobs:
+      - job: image
+        steps:
+          - task: AzureCLI@2
+            inputs:
+              azureSubscription: $(serviceConnection)
+              scriptType: bash
+              scriptLocation: inlineScript
+              inlineScript: |
+                ACR=$(terraform -chdir=$(tfDir) output -raw acr_login_server)
+                az acr login --name "${ACR%%.*}"
+                docker build -t "$ACR/$(imageRepo):$(Build.SourceVersion)" .
+                docker push "$ACR/$(imageRepo):$(Build.SourceVersion)"
+
+  - stage: deploy
+    displayName: Terraform plan and apply
+    dependsOn: build
+    pool: vnet-agents
+    jobs:
+      - deployment: prod
+        environment: prod # required approval on this environment
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - checkout: self
+                - task: AzureCLI@2
+                  inputs:
+                    azureSubscription: $(serviceConnection)
+                    scriptType: bash
+                    scriptLocation: inlineScript
+                    addSpnToEnvironment: true
+                    inlineScript: |
+                      export ARM_USE_OIDC=true ARM_CLIENT_ID=$servicePrincipalId ARM_TENANT_ID=$tenantId ARM_OIDC_TOKEN=$idToken
+                      export ARM_SUBSCRIPTION_ID=$(az account show --query id -o tsv)
+                      terraform -chdir=$(tfDir) init -input=false -backend-config=backend.hcl
+                      terraform -chdir=$(tfDir) plan -input=false -out=tfplan -var image_tag=$(Build.SourceVersion) \
+                        -var alert_email=$(ALERT_EMAIL) -var apim_publisher_email=$(PUBLISHER_EMAIL)
+                      terraform -chdir=$(tfDir) apply -input=false tfplan

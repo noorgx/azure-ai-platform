@@ -1,0 +1,64 @@
+# Same checks as azure-pipelines.yml (the production pipeline runs in Azure DevOps).
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  python:
+    name: ruff, unit tests, live gateway tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      db:
+        image: pgvector/pgvector:pg17
+        env: { POSTGRES_USER: platform, POSTGRES_PASSWORD: platform, POSTGRES_DB: platform }
+        ports: ["54500:5432"]
+        options: --health-cmd "pg_isready -U platform" --health-interval 2s --health-retries 30
+      redis:
+        image: redis:8.2-alpine
+        ports: ["63820:6379"]
+      entra:
+        image: ghcr.io/navikt/mock-oauth2-server:2.3.0
+        ports: ["8042:8080"]
+        env:
+          JSON_CONFIG: '{"interactiveLogin": false, "tokenCallbacks": [{"issuerId": "entra", "tokenExpiry": 3600, "requestMappings": [{"requestParam": "client_id", "match": "ds-notebooks", "claims": {"sub": "ds-notebooks", "aud": ["api://ai-gateway"], "team": "data-science"}}, {"requestParam": "client_id", "match": "rogue", "claims": {"sub": "rogue", "aud": ["api://something-else"], "team": "handbook"}}]}]}'
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v7
+      - run: uv sync --frozen
+      - run: uv run ruff check . && uv run ruff format --check .
+      - name: Gateway on fake backends, then all tests
+        run: |
+          uv run python scripts/fake_backend.py 8050 0.3 &
+          uv run python scripts/fake_backend.py 8051 0 &
+          BACKENDS='[{"name":"primary","url":"http://127.0.0.1:8050/v1","key":"x"},{"name":"secondary","url":"http://127.0.0.1:8051/v1","key":"x"}]' \
+            uv run uvicorn platform_ai.gateway:app --port 8040 &
+          npx wait-on -t 60000 http://127.0.0.1:8040/health
+          uv run python scripts/seed.py
+          uv run pytest -q
+
+  iac:
+    name: Terraform validate and checkov
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: hashicorp/setup-terraform@v3
+        with: { terraform_version: 1.14.0 }
+      - run: terraform -chdir=deploy/terraform init -backend=false && terraform -chdir=deploy/terraform fmt -check -recursive && terraform -chdir=deploy/terraform validate
+      - uses: bridgecrewio/checkov-action@v12
+        with: { directory: deploy/terraform, framework: terraform, quiet: true }
+
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults: { run: { working-directory: web } }
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 24 }
+      - run: npm ci && npm run build
