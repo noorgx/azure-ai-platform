@@ -1,0 +1,67 @@
+<!--
+  AI gateway policy for the Azure OpenAI API in API Management (rendered by Terraform from var.teams).
+  Same rules as the local stand-in (platform_ai/gateway.py):
+  - caller: an Entra ID token for the gateway's app (validate-azure-ad-token); the team comes from
+    the "roles" claim (an app role per team), or from the subscription of the team's product
+  - per team: tokens per minute and a monthly token quota (azure-openai-token-limit, prompt tokens
+    estimated before the call, completion tokens counted after)
+  - token metrics with team and deployment dimensions to Application Insights
+  - backend: a pool of Azure OpenAI accounts reached with APIM's managed identity; a 429 or 5xx
+    is retried on the next member
+-->
+<policies>
+  <inbound>
+    <base />
+    <choose>
+      <when condition="@(context.Request.Headers.ContainsKey("Authorization"))">
+        <validate-azure-ad-token tenant-id="${tenant_id}" header-name="Authorization" failed-validation-httpcode="401" failed-validation-error-message="Invalid Entra ID token.">
+          <audiences>
+            <audience>${audience}</audience>
+          </audiences>
+        </validate-azure-ad-token>
+        <set-variable name="team" value="@{
+          var jwt = context.Request.Headers.GetValueOrDefault("Authorization", "").Split(' ').Last().AsJwt();
+          return jwt?.Claims.GetValueOrDefault("roles", "") ?? "";
+        }" />
+      </when>
+      <otherwise>
+        <!-- Subscription key: the product of the subscription is the team. -->
+        <set-variable name="team" value="@(context.Product?.Id ?? "")" />
+      </otherwise>
+    </choose>
+    <choose>
+%{ for id, t in teams ~}
+      <when condition="@((string)context.Variables["team"] == "${id}")">
+        <azure-openai-token-limit counter-key="${id}" tokens-per-minute="${t.tpm}" token-quota="${t.monthly_quota}" token-quota-period="Monthly" estimate-prompt-tokens="true" remaining-tokens-header-name="x-ratelimit-remaining-tokens" remaining-quota-tokens-header-name="x-quota-remaining-tokens" />
+      </when>
+%{ endfor ~}
+      <otherwise>
+        <return-response>
+          <set-status code="403" reason="Forbidden" />
+          <set-body>{"error": {"code": "403", "message": "Your team is not onboarded to the AI gateway."}}</set-body>
+        </return-response>
+      </otherwise>
+    </choose>
+    <azure-openai-emit-token-metric namespace="ai-gateway">
+      <dimension name="team" value="@((string)context.Variables["team"])" />
+      <dimension name="deployment" value="@(context.Request.MatchedParameters.GetValueOrDefault("deployment-id", ""))" />
+    </azure-openai-emit-token-metric>
+    <authentication-managed-identity resource="https://cognitiveservices.azure.com" />
+    <set-backend-service backend-id="${backend_pool}" />
+  </inbound>
+  <backend>
+    <!-- The pool's circuit breaker takes a failing member out; this retries the call on another. -->
+    <retry condition="@(context.Response.StatusCode == 429 || context.Response.StatusCode >= 500)" count="2" interval="1" first-fast-retry="true">
+      <forward-request buffer-request-body="true" timeout="120" />
+    </retry>
+  </backend>
+  <outbound>
+    <base />
+    <set-header name="x-ai-gateway-team" exists-action="override">
+      <value>@((string)context.Variables["team"])</value>
+    </set-header>
+  </outbound>
+  <on-error>
+    <base />
+  </on-error>
+</policies>
