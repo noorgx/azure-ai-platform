@@ -1,14 +1,12 @@
 # Azure AI Platform: private LLM apps with a token budget per team
 
-Showcase project (not client work). One private Azure platform that several teams build LLM apps on:
-- an AI gateway with a tokens-per-minute limit and a monthly quota per team
-- cost per team
-- no public endpoints on models or data
-- deploys through a pipeline
+Showcase project (not client work). One private Azure platform that several teams build LLM apps on. A sample app, a handbook assistant (RAG on AI Search), runs on it.
 
-A sample app, a handbook assistant (RAG on AI Search), runs on it.
-
-API Management (AI gateway policies) · Azure OpenAI (2 regions) · Azure AI Search · Container Apps · Key Vault · private endpoints · Entra ID · Terraform (azurerm 5.16, azapi) · Azure DevOps · Azure Monitor · Python (FastAPI) · React 19 + shadcn/ui
+- **AI gateway:** a tokens-per-minute limit and a monthly quota per team.
+- **Cost:** attributed per team.
+- **Private network:** no public endpoints on models or data.
+- **Deploys:** through a pipeline.
+- **Stack:** API Management (AI gateway policies), Azure OpenAI (2 regions), Azure AI Search, Container Apps, Key Vault, private endpoints, Entra ID, Terraform (azurerm 5.16, azapi), Azure DevOps, Azure Monitor, Python (FastAPI), React 19 + shadcn/ui.
 
 ![Teams and cost](docs/screenshots/1-teams-cost.png)
 
@@ -41,6 +39,10 @@ Not deployed: Terraform validates, and the security scan passes; applying it nee
 | checkov | **112 passed, 0 failed**, 12 skipped, each with a written reason in the code (cost choices, Microsoft-managed keys, one false positive) |
 | Tests | 11 pytest: budget atomicity under 50 concurrent calls, minute vs month limits, settle to real usage; live gateway tests for subscription keys, Entra tokens, a wrong audience, a team without the deployment, and 429 with Retry-After |
 
+## What testing found
+
+Not recorded for this project beyond the numbers above.
+
 ## How it works
 
 1. **Auth:** a team calls the gateway with an Entra ID token for the gateway's app registration (each team is an app role) or with its product subscription key. Tokens are checked for audience, issuer and role.
@@ -65,25 +67,7 @@ The APIM policy is in `apim/openai-api-policy.xml.tftpl`:
 - `authentication-managed-identity`
 - backend pool with retry
 
-## Screenshots
-
-| | |
-|---|---|
-| ![Teams and cost](docs/screenshots/1-teams-cost.png) | ![Assistant](docs/screenshots/2-assistant.png) |
-
-## Architecture
-
-Nine draw.io diagrams in `docs/diagrams/architecture.drawio` (PNG next to it), with official Azure icons:
-
-| | |
-|---|---|
-| ![Context](docs/diagrams/1-context.png) | ![Containers](docs/diagrams/2-containers.png) |
-| ![Deployment](docs/diagrams/3-deployment-azure.png) | ![Data flow](docs/diagrams/4-data-flow.png) |
-| ![Sequence](docs/diagrams/5-sequence.png) | ![Use cases](docs/diagrams/6-use-cases.png) |
-| ![Modules](docs/diagrams/7-modules.png) | ![ERD](docs/diagrams/8-erd.png) |
-| ![State machines](docs/diagrams/9-state-machines.png) | |
-
-Decisions: `docs/adr/` (APIM as the AI gateway with a local stand-in, private by default, budgets and cost, RAG on AI Search).
+Code map:
 
 ```
 apim/              APIM policy template (rendered per team by Terraform)
@@ -93,6 +77,28 @@ scripts/           corpus, eval, load test, fake backend, seed, diagrams
 azure-pipelines.yml  test, checkov, image to ACR, plan and apply with approval
 web/               teams, budgets and cost; assistant (React, shadcn/ui)
 ```
+
+## Screenshots
+
+<!-- gallery:screenshots:start -->
+2 screenshots from local runs (showcase, not client data).
+
+<table>
+<tr><td width="50%" valign="top"><a href="docs/screenshots/1-teams-cost.png"><img src="docs/screenshots/1-teams-cost.png" alt="Teams, budgets and cost per team"></a><br><sub>Teams, budgets and cost per team</sub></td><td width="50%" valign="top"><a href="docs/screenshots/2-assistant.png"><img src="docs/screenshots/2-assistant.png" alt="Handbook assistant (RAG on AI Search) running behind the gateway"></a><br><sub>Handbook assistant (RAG on AI Search) running behind the gateway</sub></td></tr>
+</table>
+<!-- gallery:screenshots:end -->
+
+## Architecture
+
+<!-- gallery:architecture:start -->
+Nine draw.io diagrams; source in `docs/diagrams/architecture.drawio`. Click for full size.
+
+<table>
+<tr><td width="33%" valign="top"><a href="docs/diagrams/1-context.png"><img src="docs/diagrams/1-context.png" alt="1. System context"></a><br><sub>1. System context</sub></td><td width="33%" valign="top"><a href="docs/diagrams/2-containers.png"><img src="docs/diagrams/2-containers.png" alt="2. Containers"></a><br><sub>2. Containers</sub></td><td width="33%" valign="top"><a href="docs/diagrams/3-deployment.png"><img src="docs/diagrams/3-deployment.png" alt="3. Deployment (Azure)"></a><br><sub>3. Deployment (Azure)</sub></td></tr>
+<tr><td width="33%" valign="top"><a href="docs/diagrams/4-data-flow.png"><img src="docs/diagrams/4-data-flow.png" alt="4. Data flow"></a><br><sub>4. Data flow</sub></td><td width="33%" valign="top"><a href="docs/diagrams/5-sequence.png"><img src="docs/diagrams/5-sequence.png" alt="5. Sequence: a call through the gateway"></a><br><sub>5. Sequence: a call through the gateway</sub></td><td width="33%" valign="top"><a href="docs/diagrams/6-use-cases.png"><img src="docs/diagrams/6-use-cases.png" alt="6. Use cases"></a><br><sub>6. Use cases</sub></td></tr>
+<tr><td width="33%" valign="top"><a href="docs/diagrams/7-modules.png"><img src="docs/diagrams/7-modules.png" alt="7. Modules"></a><br><sub>7. Modules</sub></td><td width="33%" valign="top"><a href="docs/diagrams/8-data-model.png"><img src="docs/diagrams/8-data-model.png" alt="8. ERD"></a><br><sub>8. ERD</sub></td><td width="33%" valign="top"><a href="docs/diagrams/9-state-machines.png"><img src="docs/diagrams/9-state-machines.png" alt="9. State machines"></a><br><sub>9. State machines</sub></td></tr>
+</table>
+<!-- gallery:architecture:end -->
 
 ## Run it
 
@@ -106,7 +112,7 @@ uv run pytest -q                                                  # unit + live 
 cd web && npm ci && npm run dev                                   # http://localhost:5194
 ```
 
-## Deploy
+## Cloud version
 
 ```sh
 cd deploy/terraform && terraform init -backend-config=backend.hcl
@@ -124,14 +130,23 @@ Rough monthly fixed cost at list prices (check the Azure pricing calculator for 
 
 Total about $1,400 a month, plus tokens per team (budget in `var.teams`).
 
-## Todo (needs the owner)
+## Decisions
 
-- Azure subscription with Azure OpenAI access in two regions, an Entra tenant where an app registration can be created, then `terraform apply`.
-- An Azure DevOps project with a workload-identity service connection and a self-hosted agent pool.
-- GitHub Actions billing for the GitHub CI.
+<!-- gallery:decisions:start -->
+- [0001. API Management as the AI gateway, with a local stand-in](docs/adr/0001-apim-as-the-ai-gateway.md)
+- [0002. No public exposure](docs/adr/0002-private-by-default.md)
+- [0003. Token budgets and cost per team](docs/adr/0003-budgets-and-cost.md)
+- [0004. The sample app: RAG on Azure AI Search, Postgres locally](docs/adr/0004-rag-on-ai-search.md)
+<!-- gallery:decisions:end -->
 
 ## Limits
 
 - The APIM policy has not run in a real APIM instance yet: it is checked by Terraform's render, not executed. The local gateway implements and tests the same behaviour.
 - Model names and capacities are variables; available models differ by region.
 - Token estimates use `o200k_base`; the local model's tokenizer differs, and the settle step corrects that.
+
+## Todo (needs the owner)
+
+- Azure subscription with Azure OpenAI access in two regions, an Entra tenant where an app registration can be created, then `terraform apply`.
+- An Azure DevOps project with a workload-identity service connection and a self-hosted agent pool.
+- GitHub Actions billing for the GitHub CI.
