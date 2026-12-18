@@ -1,2 +1,4 @@
 1-teams-cost.png: "Teams, budgets and cost per team"
 2-assistant.png: "Handbook assistant (RAG on AI Search) running behind the gateway"
+3-handbook-eval.png: "Handbook eval: 34 of 34 answers with the exact fact, right document in the top 4 every time, p50 0.71 s"
+4-tests.png: "11 tests: budget atomicity and limits, plus live gateway checks for keys, Entra tokens, audience and 429"

@@ -4,9 +4,9 @@
   "retrieval_hit_at_4": 1.0,
   "answer_correct": 1.0,
   "correct_when_retrieved": 1.0,
-  "seconds_p50": 1.125,
+  "seconds_p50": 0.71,
   "tokens_per_question": 379,
-  "wall_seconds": 48
+  "wall_seconds": 207
  },
  "rows": [
   {
@@ -20,7 +20,7 @@
    ],
    "hit": true,
    "correct": true,
-   "seconds": 1.8,
+   "seconds": 123.94,
    "usage": {
     "prompt": 361,
     "completion": 33
@@ -39,7 +39,7 @@
    ],
    "hit": true,
    "correct": true,
-   "seconds": 1.07,
+   "seconds": 0.54,
    "usage": {
     "prompt": 352,
     "completion": 19
@@ -57,7 +57,7 @@
    ],
    "hit": true,
    "correct": true,
-   "seconds": 1.25,
+   "seconds": 0.63,
    "usage": {
     "prompt": 367,
     "completion": 27
@@ -75,7 +75,7 @@
    ],
    "hit": true,
    "correct": true,
-   "seconds": 1.22,
+   "seconds": 4.42,
    "usage": {
     "prompt": 357,
     "completion": 26
@@ -92,7 +92,7 @@
    ],
    "hit": true,
    "correct": true,
-   "seconds": 1.05,
+   "seconds": 0.55,
    "usage": {
     "prompt": 350,
     "completion": 20
@@ -111,7 +111,7 @@
    ],
    "hit": true,
    "correct": true,
-   "seconds": 0.93,
+   "seconds": 0.6,
    "usage": {
     "prompt": 361,
     "completion": 16
@@ -129,7 +129,7 @@
    ],
    "hit": true,
    "correct": true,
-   "seconds": 1.12,
+   "seconds": 0.75,
    "usage": {
     "prompt": 353,
     "completion": 20
@@ -147,7 +147,7 @@
    ],
    "hit": true,
    "correct": true,
-   "seconds": 1.33,
+   "seconds": 0.87,
    "usage": {
     "prompt": 342,
     "completion": 24
@@ -164,7 +164,7 @@
    ],
    "hit": true,
    "correct": true,
-   "seconds": 1.17,
+   "seconds": 0.66,
    "usage": {
     "prompt": 352,
     "completion": 26
@@ -183,7 +183,7 @@
    ],
    "hit": true,
    "correct": true,
-   "seconds": 1.12,
+   "seconds": 0.64,
    "usage": {
     "prompt": 350,
     "completion": 22
@@ -200,7 +200,7 @@
    ],
    "hit": true,
    "correct": true,
-   "seconds": 1.11,
+   "seconds": 0.6,
    "usage": {
     "prompt": 357,
     "completion": 23
@@ -218,7 +218,7 @@
    ],
    "hit": true,
    "correct": true,
-   "seconds": 0.94,
+   "seconds": 0.58,
    "usage": {
     "prompt": 350,
     "completion": 15
@@ -236,7 +236,7 @@
    ],
    "hit": true,
    "correct": true,
-   "seconds": 1.35,
+   "seconds": 0.69,
    "usage": {
     "prompt": 349,
     "completion": 24
@@ -252,7 +252,7 @@
    ],
    "hit": true,
    "correct": true,
-   "seconds": 1.27,
+   "seconds": 0.65,
    "usage": {
     "prompt": 367,
     "completion": 22
@@ -269,7 +269,7 @@
    ],
    "hit": true,
    "correct": true,
-   "seconds": 1.38,
+   "seconds": 0.61,
    "usage": {
     "prompt": 355,
     "completion": 23
@@ -285,7 +285,7 @@
    ],
    "hit": true,
    "correct": true,
-   "seconds": 1.11,
+   "seconds": 0.53,
    "usage": {
     "prompt": 359,
     "completion": 17
@@ -302,7 +302,7 @@
    ],
    "hit": true,
    "correct": true,
-   "seconds": 1.36,
+   "seconds": 0.69,
    "usage": {
     "prompt": 353,
     "completion": 27
@@ -319,7 +319,7 @@
    ],
    "hit": true,
    "correct": true,
-   "seconds": 1.32,
+   "seconds": 0.72,
    "usage": {
     "prompt": 355,
     "completion": 26
@@ -336,7 +336,7 @@
    ],
    "hit": true,
    "correct": true,
-   "seconds": 1.25,
+   "seconds": 0.63,
    "usage": {
     "prompt": 349,
     "completion": 21
@@ -354,7 +354,7 @@
    ],
    "hit": true,
    "correct": true,
-   "seconds": 1.22,
+   "seconds": 0.7,
    "usage": {
     "prompt": 346,
     "completion": 22
@@ -370,7 +370,7 @@
    ],
    "hit": true,
    "correct": true,
-   "seconds": 0.98,
+   "seconds": 0.58,
    "usage": {
     "prompt": 378,
     "completion": 12
@@ -389,7 +389,7 @@
    ],
    "hit": true,
    "correct": true,
-   "seconds": 1.13,
+   "seconds": 0.59,
    "usage": {
     "prompt": 366,
     "completion": 19
@@ -407,7 +407,7 @@
    ],
    "hit": true,
    "correct": true,
-   "seconds": 1.12,
+   "seconds": 1.09,
    "usage": {
     "prompt": 358,
     "completion": 23
@@ -424,7 +424,7 @@
    ],
    "hit": true,
    "correct": true,
-   "seconds": 1.0,
+   "seconds": 1.16,
    "usage": {
     "prompt": 352,
     "completion": 16
@@ -441,7 +441,7 @@
    ],
    "hit": true,
    "correct": true,
-   "seconds": 1.01,
+   "seconds": 2.19,
    "usage": {
     "prompt": 358,
     "completion": 21
@@ -460,7 +460,7 @@
    ],
    "hit": true,
    "correct": true,
-   "seconds": 1.56,
+   "seconds": 0.9,
    "usage": {
     "prompt": 360,
     "completion": 19
@@ -478,7 +478,7 @@
    ],
    "hit": true,
    "correct": true,
-   "seconds": 1.57,
+   "seconds": 1.14,
    "usage": {
     "prompt": 364,
     "completion": 30
@@ -496,7 +496,7 @@
    ],
    "hit": true,
    "correct": true,
-   "seconds": 1.91,
+   "seconds": 0.98,
    "usage": {
     "prompt": 359,
     "completion": 27
@@ -513,7 +513,7 @@
    ],
    "hit": true,
    "correct": true,
-   "seconds": 1.11,
+   "seconds": 1.01,
    "usage": {
     "prompt": 354,
     "completion": 22
@@ -530,7 +530,7 @@
    ],
    "hit": true,
    "correct": true,
-   "seconds": 1.03,
+   "seconds": 1.33,
    "usage": {
     "prompt": 366,
     "completion": 20
@@ -547,7 +547,7 @@
    ],
    "hit": true,
    "correct": true,
-   "seconds": 1.02,
+   "seconds": 1.24,
    "usage": {
     "prompt": 361,
     "completion": 22
@@ -565,7 +565,7 @@
    ],
    "hit": true,
    "correct": true,
-   "seconds": 1.15,
+   "seconds": 1.06,
    "usage": {
     "prompt": 356,
     "completion": 25
@@ -583,7 +583,7 @@
    ],
    "hit": true,
    "correct": true,
-   "seconds": 1.0,
+   "seconds": 1.26,
    "usage": {
     "prompt": 368,
     "completion": 22
@@ -601,7 +601,7 @@
    ],
    "hit": true,
    "correct": true,
-   "seconds": 0.87,
+   "seconds": 1.4,
    "usage": {
     "prompt": 351,
     "completion": 16

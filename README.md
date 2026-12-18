@@ -29,7 +29,7 @@ Not deployed: Terraform validates, and the security scan passes; applying it nee
 |---|---|
 | Answers with the exact fact | **34 of 34** |
 | Right document among the top 4 | 34 of 34 |
-| Latency, tokens | p50 1.1 s; 379 tokens per question (local qwen3.5:4b and qwen3-embedding behind the gateway) |
+| Latency, tokens | p50 0.7 to 1.1 s (2 runs); 379 tokens per question (local qwen3.5:4b and qwen3-embedding behind the gateway) |
 
 **Infrastructure checks**
 
@@ -41,7 +41,8 @@ Not deployed: Terraform validates, and the security scan passes; applying it nee
 
 ## What testing found
 
-Not recorded for this project beyond the numbers above.
+- **The documented start command failed on Windows** (found on a fresh run, 2026-12-18): the gateway exited at startup after 30 s of pool timeouts, because psycopg's async pool cannot use uvicorn's Windows event loop. Added `scripts/serve.py`; the container image was not affected.
+- **One live test failed right after the eval** (10 of 11): Ollama was swapping from the embedding model to the chat model, and the test's HTTP call used httpx's 5 s default while the gateway allows 300 s. The tests now use the gateway's timeout; 11 of 11 with the model unloaded first.
 
 ## How it works
 
@@ -81,10 +82,11 @@ web/               teams, budgets and cost; assistant (React, shadcn/ui)
 ## Screenshots
 
 <!-- gallery:screenshots:start -->
-2 screenshots from local runs (showcase, not client data).
+4 screenshots from local runs (showcase, not client data).
 
 <table>
 <tr><td width="50%" valign="top"><a href="docs/screenshots/1-teams-cost.png"><img src="docs/screenshots/1-teams-cost.png" alt="Teams, budgets and cost per team"></a><br><sub>Teams, budgets and cost per team</sub></td><td width="50%" valign="top"><a href="docs/screenshots/2-assistant.png"><img src="docs/screenshots/2-assistant.png" alt="Handbook assistant (RAG on AI Search) running behind the gateway"></a><br><sub>Handbook assistant (RAG on AI Search) running behind the gateway</sub></td></tr>
+<tr><td width="50%" valign="top"><a href="docs/screenshots/3-handbook-eval.png"><img src="docs/screenshots/3-handbook-eval.png" alt="Handbook eval: 34 of 34 answers with the exact fact, right document in the top 4 every time, p50 0.71 s"></a><br><sub>Handbook eval: 34 of 34 answers with the exact fact, right document in the top 4 every time, p50 0.71 s</sub></td><td width="50%" valign="top"><a href="docs/screenshots/4-tests.png"><img src="docs/screenshots/4-tests.png" alt="11 tests: budget atomicity and limits, plus live gateway checks for keys, Entra tokens, audience and 429"></a><br><sub>11 tests: budget atomicity and limits, plus live gateway checks for keys, Entra tokens, audience and 429</sub></td></tr>
 </table>
 <!-- gallery:screenshots:end -->
 
@@ -104,13 +106,15 @@ Nine draw.io diagrams; source in `docs/diagrams/architecture.drawio`. Click for 
 
 ```sh
 docker compose up -d db redis entra ollama
-uv sync && uv run uvicorn platform_ai.gateway:app --port 8040 &   # creates the tables
+uv sync && uv run python scripts/serve.py platform_ai.gateway:app 8040 &   # creates the tables
 uv run python scripts/seed.py                                     # 3 teams, budgets, keys
-GATEWAY_URL=http://127.0.0.1:8040 uv run uvicorn platform_ai.rag:app --port 8041 &
+GATEWAY_URL=http://127.0.0.1:8040 uv run python scripts/serve.py platform_ai.rag:app 8041 &
 uv run python scripts/eval_rag.py                                 # ingest + 34 questions
 uv run pytest -q                                                  # unit + live gateway tests
 cd web && npm ci && npm run dev                                   # http://localhost:5194
 ```
+
+`scripts/serve.py` runs uvicorn on a SelectorEventLoop on Windows (psycopg's async pool cannot use the Proactor loop); elsewhere it is plain uvicorn.
 
 ## Cloud version
 
