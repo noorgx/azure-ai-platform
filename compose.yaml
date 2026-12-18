@@ -40,7 +40,7 @@ services:
   ollama:
     image: ollama/ollama:latest
     ports: ["11439:11434"]
-    volumes: ["ollama:/root/.ollama"]
+    volumes: ["${OLLAMA_MODELS:-ollama}:/root/.ollama"]
     environment: { OLLAMA_NUM_PARALLEL: "4" }
     deploy:
       resources:
